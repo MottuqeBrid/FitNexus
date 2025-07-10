@@ -3,6 +3,9 @@ import { useState } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
 import { toast } from "react-toastify";
 import useAuth from "../hooks/useAuth";
+import { FaSignOutAlt, FaUserCircle } from "react-icons/fa";
+import ThemeToggle from "./ThemeToggle";
+import Logo from "./Logo/Logo";
 
 const Navbar = () => {
   const { user, logOut } = useAuth();
@@ -36,42 +39,49 @@ const Navbar = () => {
     </>
   );
 
+  const sideNaveLinks = (
+    <>
+      <ThemeToggle />
+      {user ? (
+        <>
+          <div className="tooltip tooltip-bottom" data-tip={user.displayName}>
+            <img
+              src={user.photoURL || "/default-avatar.png"}
+              alt="Profile"
+              className="w-10 h-10 rounded-full border-2 border-primary object-cover"
+            />
+          </div>
+          <button
+            onClick={handleLogout}
+            className="flex items-center gap-2 px-4 py-2 rounded-md bg-accent text-base hover:bg-secondary duration-300"
+          >
+            <FaSignOutAlt /> Logout
+          </button>
+        </>
+      ) : (
+        <Link
+          to="/login"
+          className="flex items-center gap-2 bg-accent text-base px-4 py-2 rounded-md hover:bg-accent/80"
+        >
+          <FaUserCircle className="text-lg" /> Login
+        </Link>
+      )}
+    </>
+  );
+
   return (
-    <nav className="bg-white shadow-md sticky top-0 z-50">
+    <nav className="bg-base-100 shadow-md sticky top-0 z-40">
       <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
         {/* Logo */}
-        <Link to="/" className="text-xl font-bold text-primary">
+        {/* <Link to="/" className="text-xl font-bold text-primary">
           FitNexus
-        </Link>
-
+        </Link> */}
+        <Logo />
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-6">{navLinks}</div>
 
         {/* User Auth / Profile */}
-        <div className="hidden md:flex items-center gap-4">
-          {user ? (
-            <>
-              <img
-                src={user.photoURL}
-                alt="Profile"
-                className="w-10 h-10 rounded-full border-2 border-primary object-cover"
-              />
-              <button
-                onClick={handleLogout}
-                className=" px-4 py-2 rounded-md btn-accent text-white bg-red-500 hover:bg-red-600"
-              >
-                Logout
-              </button>
-            </>
-          ) : (
-            <Link
-              to="/login"
-              className="bg-primary  px-4 py-2 rounded-md hover:bg-primary/90"
-            >
-              Login
-            </Link>
-          )}
-        </div>
+        <div className="hidden md:flex items-center gap-4">{sideNaveLinks}</div>
 
         {/* Mobile Menu Button */}
         <div className="md:hidden">
@@ -83,32 +93,9 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden bg-white px-4 py-2 space-y-2">
+        <div className="md:hidden bg-base-100 px-4 py-2 space-y-2">
           <div className="flex flex-col">{navLinks}</div>
-          <div className="mt-4">
-            {user ? (
-              <div className="flex items-center gap-3">
-                <img
-                  src={user.photoURL}
-                  alt="Profile"
-                  className="w-10 h-10 rounded-full border-2 border-primary"
-                />
-                <button
-                  onClick={handleLogout}
-                  className="bg-accent text-white px-4 py-2 rounded-md hover:bg-red-600 w-full"
-                >
-                  Logout
-                </button>
-              </div>
-            ) : (
-              <Link
-                to="/login"
-                className="block bg-primary text-white px-4 py-2 rounded-md hover:bg-primary/90"
-              >
-                Login
-              </Link>
-            )}
-          </div>
+          <div className="mt-4">{sideNaveLinks}</div>
         </div>
       )}
     </nav>

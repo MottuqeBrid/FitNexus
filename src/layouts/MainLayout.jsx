@@ -1,20 +1,17 @@
 import { Outlet } from "react-router";
 import Navbar from "../components/Navbar";
-import ThemeToggle from "../components/ThemeToggle";
+import { FooterWithSocialLinks } from "../components/Footer";
+
 // import { Button } from "flowbite-react";
 
 const MainLayout = () => {
   return (
-    <div>
+    <div className="w-full ">
       <Navbar />
-      <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white transition">
-        <header className="p-4 flex justify-end">
-          <ThemeToggle />
-        </header>
-        <main className="p-4">
-          <h1 className="text-3xl font-bold">Hello Tailwind Dark Mode 🌗</h1>
-        </main>
-      </div>
+      <main className="max-w-7xl mx-auto px-4 py-4 min-h-screen">
+        <Outlet />
+      </main>
+      <FooterWithSocialLinks />
     </div>
   );
 };
