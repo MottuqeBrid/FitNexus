@@ -1,6 +1,9 @@
 import { useNavigate } from "react-router";
 import GymLoader from "../../Loading/GymLoader";
 import useUserRole from "../../hooks/useUserRole";
+import Admin from "./Admin/Admin";
+import Trainer from "./Trainer/Trainer";
+import Member from "./Member/Member";
 
 const Dashboard = () => {
   const { role, loading } = useUserRole();
@@ -11,11 +14,11 @@ const Dashboard = () => {
   if (!role) {
     return navigate("/login");
   } else if (role === "admin") {
-    return navigate("/dashboard/admin");
+    return <Admin />;
   } else if (role === "trainer") {
-    return navigate("/dashboard/trainer");
+    return <Trainer />;
   } else if (role === "member") {
-    return navigate("/dashboard/member");
+    return <Member />;
   }
 };
 

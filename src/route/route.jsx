@@ -5,9 +5,7 @@ import Register from "../pages/Auth/Register";
 import PrivateRoute from "../routes/PrivateRoute";
 import Home from "../pages/Home/Home";
 import DashboardLayout from "../layouts/DashboardLayout";
-import Admin from "./../pages/Dashboard/Admin/Admin";
-import Trainer from "./../pages/Dashboard/Trainer/Trainer";
-import Member from "./../pages/Dashboard/Member/Member";
+import BeATrainer from "./../pages/Dashboard/Member/BeATrainer/BeATrainer";
 
 const router = createBrowserRouter([
   {
@@ -38,27 +36,19 @@ const router = createBrowserRouter([
           </PrivateRoute>
         ),
       },
+    ],
+  },
+  {
+    path: "dashboard",
+    element: (
+      <PrivateRoute>
+        <DashboardLayout />
+      </PrivateRoute>
+    ),
+    children: [
       {
-        path: "dashboard",
-        element: (
-          <PrivateRoute>
-            <DashboardLayout />
-          </PrivateRoute>
-        ),
-        children: [
-          {
-            path: "admin",
-            element: <Admin />,
-          },
-          {
-            path: "trainer",
-            element: <Trainer />,
-          },
-          {
-            path: "member",
-            element: <Member />,
-          },
-        ],
+        path: "be-a-trainer",
+        element: <BeATrainer />,
       },
     ],
   },
