@@ -6,6 +6,10 @@ import PrivateRoute from "../routes/PrivateRoute";
 import Home from "../pages/Home/Home";
 import DashboardLayout from "../layouts/DashboardLayout";
 import BeATrainer from "./../pages/Dashboard/Member/BeATrainer/BeATrainer";
+import AppliedTrainers from "../pages/Dashboard/Admin/AppliedTrainers/AppliedTrainers";
+import Unauthorized from "../pages/Error/Unauthorized";
+import AdminPrivateRoute from "./../routes/AdminPrivateRoute";
+import AllUsers from "../pages/Dashboard/Admin/AllUsers/AllUsers";
 
 const router = createBrowserRouter([
   {
@@ -31,9 +35,9 @@ const router = createBrowserRouter([
       {
         path: "trainers",
         element: (
-          <PrivateRoute>
+          <AdminPrivateRoute>
             <div>Trainers</div>
-          </PrivateRoute>
+          </AdminPrivateRoute>
         ),
       },
     ],
@@ -50,7 +54,27 @@ const router = createBrowserRouter([
         path: "be-a-trainer",
         element: <BeATrainer />,
       },
+      {
+        path: "trainers-application",
+        element: (
+          <AdminPrivateRoute>
+            <AppliedTrainers />
+          </AdminPrivateRoute>
+        ),
+      },
+      {
+        path: "users",
+        element: (
+          <AdminPrivateRoute>
+            <AllUsers />
+          </AdminPrivateRoute>
+        ),
+      },
     ],
+  },
+  {
+    path: "unauthorized",
+    Component: Unauthorized,
   },
 ]);
 export default router;

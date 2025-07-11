@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import Logo from "../../../components/Logo/Logo";
 import { Link } from "react-router";
 import useUserRole from "../../../hooks/useUserRole";
+import Trainer from "./../Trainer/Trainer";
 
 export default function SideNavigationSeparator() {
   const [isSideNavOpen, setIsSideNavOpen] = useState(false);
@@ -23,15 +24,26 @@ export default function SideNavigationSeparator() {
         </Link>
       </li>
       {role === "admin" && (
-        <li className="px-3">
-          <Link
-            to="/dashboard/users"
-            className="block py-2 px-4 rounded-lg hover:bg-slate-100 transition-colors duration-200"
-            onClick={handleLinkClick}
-          >
-            Users
-          </Link>
-        </li>
+        <>
+          <li className="px-3">
+            <Link
+              to="/dashboard/users"
+              className="block py-2 px-4 rounded-lg hover:bg-slate-100 transition-colors duration-200"
+              onClick={handleLinkClick}
+            >
+              Users
+            </Link>
+          </li>
+          <li className="px-3">
+            <Link
+              to="/dashboard/trainers-application"
+              className="block py-2 px-4 rounded-lg hover:bg-slate-100 transition-colors duration-200"
+              onClick={handleLinkClick}
+            >
+              Trainers Application
+            </Link>
+          </li>
+        </>
       )}
       {role === "trainer" && (
         <>
