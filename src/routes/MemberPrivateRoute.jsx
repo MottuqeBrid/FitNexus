@@ -1,13 +1,18 @@
 import { useNavigate } from "react-router";
 import useUserRole from "../hooks/useUserRole";
+import { useEffect } from "react";
 
 const MemberPrivateRoute = ({ children }) => {
-  const { role } = useUserRole();
+  const { role, loading: roleLoading } = useUserRole();
   const navigate = useNavigate();
-  if (role === "member") {
-    return children;
-  }
-  return navigate("/unauthorized");
+
+  useEffect(() => {
+    if (!roleLoading && role !== "member") {
+      return navigate("/unauthorized");
+    }
+  }, [role, roleLoading, navigate]);
+
+  return children;
 };
 
 export default MemberPrivateRoute;

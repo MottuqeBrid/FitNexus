@@ -10,6 +10,9 @@ import AppliedTrainers from "../pages/Dashboard/Admin/AppliedTrainers/AppliedTra
 import Unauthorized from "../pages/Error/Unauthorized";
 import AdminPrivateRoute from "./../routes/AdminPrivateRoute";
 import AllUsers from "../pages/Dashboard/Admin/AllUsers/AllUsers";
+import AllTrainers from "../pages/Trainers/AllTrainers";
+import TrainerDetails from "../pages/Trainers/TrainerDetails/TrainerDetails";
+import TrainerSlotsTable from "../pages/Dashboard/Trainer/TrainerSlotsTable/TrainerSlotsTable";
 
 const router = createBrowserRouter([
   {
@@ -34,10 +37,14 @@ const router = createBrowserRouter([
       },
       {
         path: "trainers",
+        element: <AllTrainers />,
+      },
+      {
+        path: "trainers/:id",
         element: (
-          <AdminPrivateRoute>
-            <div>Trainers</div>
-          </AdminPrivateRoute>
+          <PrivateRoute>
+            <TrainerDetails />
+          </PrivateRoute>
         ),
       },
     ],
@@ -53,6 +60,10 @@ const router = createBrowserRouter([
       {
         path: "be-a-trainer",
         element: <BeATrainer />,
+      },
+      {
+        path: "my-classes",
+        element: <TrainerSlotsTable />,
       },
       {
         path: "trainers-application",

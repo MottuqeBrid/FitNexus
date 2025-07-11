@@ -28,22 +28,21 @@ const AllUsers = () => {
   });
 
   const handleDelete = async (id) => {
-    const confirm = await Swal.fire({
+    const proceed = await Swal.fire({
       title: "Are you sure?",
       text: "This user will be permanently deleted.",
       icon: "warning",
       showCancelButton: true,
       confirmButtonText: "Yes, delete!",
-    });
+    }).then(({ isConfirmed }) => isConfirmed);
 
-    if (!confirm.isConfirmed) return;
+    if (!proceed) return;
 
     try {
       await axiosSecure.delete(`/users/${id}`);
       refetch();
-      Swal.fire("Deleted", "User deleted successfully.", "success");
     } catch (error) {
-      console.log("Error deleting user:", error);
+      console.error("Error deleting user:", error);
       Swal.fire("Error", "Failed to delete user.", "error");
     }
   };
