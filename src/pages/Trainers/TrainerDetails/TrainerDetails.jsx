@@ -54,13 +54,17 @@ const TrainerDetails = () => {
           <h3 className="text-xl font-semibold">
             Available Slots for Training
           </h3>
+          <p className="text-sm text-gray-500">
+            Click on a slot to book a session.
+          </p>
           {trainer?.slots?.length ? (
             <div className="flex flex-wrap gap-2">
               {trainer.slots?.map((slot, i) => (
                 <Link
+                  state={trainer}
                   to={`/booking/${trainer._id}?slot=${slot.slotName}`}
                   key={i}
-                  className="btn btn-outline btn-sm"
+                  className="btn btn-accent btn-sm"
                 >
                   {slot.slotName}
                 </Link>

@@ -36,6 +36,15 @@ export default function SideNavigationSeparator() {
           </li>
           <li className="px-3">
             <Link
+              to="/dashboard/add-class"
+              className="block py-2 px-4 rounded-lg hover:bg-slate-100 transition-colors duration-200"
+              onClick={handleLinkClick}
+            >
+              Add Classes
+            </Link>
+          </li>
+          <li className="px-3">
+            <Link
               to="/dashboard/trainers-application"
               className="block py-2 px-4 rounded-lg hover:bg-slate-100 transition-colors duration-200"
               onClick={handleLinkClick}

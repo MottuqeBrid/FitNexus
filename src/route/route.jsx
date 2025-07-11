@@ -13,6 +13,10 @@ import AllUsers from "../pages/Dashboard/Admin/AllUsers/AllUsers";
 import AllTrainers from "../pages/Trainers/AllTrainers";
 import TrainerDetails from "../pages/Trainers/TrainerDetails/TrainerDetails";
 import TrainerSlotsTable from "../pages/Dashboard/Trainer/TrainerSlotsTable/TrainerSlotsTable";
+import TrainerBooking from "../pages/Dashboard/Member/TrainerBooking/TrainerBooking";
+import Payment from "../components/payment/payment";
+import ClassesPage from "../pages/Classes/ClassesPage";
+import AddClass from "../pages/Dashboard/Admin/AddClass/AddClass";
 
 const router = createBrowserRouter([
   {
@@ -24,8 +28,8 @@ const router = createBrowserRouter([
         Component: Home,
       },
       {
-        path: "about",
-        element: <div>About</div>,
+        path: "classes",
+        element: <ClassesPage />,
       },
       {
         path: "login",
@@ -47,6 +51,22 @@ const router = createBrowserRouter([
           </PrivateRoute>
         ),
       },
+      {
+        path: "payment",
+        element: (
+          <PrivateRoute>
+            <Payment />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "booking/:id",
+        element: (
+          <PrivateRoute>
+            <TrainerBooking />
+          </PrivateRoute>
+        ),
+      },
     ],
   },
   {
@@ -64,6 +84,14 @@ const router = createBrowserRouter([
       {
         path: "my-classes",
         element: <TrainerSlotsTable />,
+      },
+      {
+        path: "add-class",
+        element: (
+          <AdminPrivateRoute>
+            <AddClass />
+          </AdminPrivateRoute>
+        ),
       },
       {
         path: "trainers-application",
