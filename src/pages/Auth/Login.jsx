@@ -6,6 +6,7 @@ import { Link, useLocation, useNavigate } from "react-router";
 import GoogleLoginButton from "./GoogleLoginButton";
 import useAuth from "../../hooks/useAuth";
 import Swal from "sweetalert2";
+import useAxiosSecure from "../../hooks/useAxiosSecure";
 
 const Login = () => {
   const {
@@ -17,6 +18,7 @@ const Login = () => {
   const { signIn, user: preUser } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
+  const axiosSecure = useAxiosSecure();
   useEffect(() => {
     if (preUser) {
       // If user is already logged in, redirect to the previous location or home
@@ -28,6 +30,9 @@ const Login = () => {
     signIn(data.email, data.password)
       .then((userCredential) => {
         const user = userCredential.user;
+        axiosSecure.patch(`/users/update/login`, {
+          email: user?.email,
+        });
         // ✅ Success Alert
         Swal.fire({
           icon: "success",
