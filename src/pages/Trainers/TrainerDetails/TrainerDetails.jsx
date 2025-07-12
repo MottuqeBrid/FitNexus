@@ -164,7 +164,7 @@ const TrainerDetails = () => {
                       <FaBookOpen className="text-primary" />
                       Bio
                     </h3>
-                    <p className="text-gray-600 leading-relaxed bg-base-200 p-4 rounded-lg">
+                    <p className="text-gray-600 leading-relaxed bg-base-200 p-4 rounded-lg overflow-auto">
                       {trainer.bio || trainer.extraInfo}
                     </p>
                   </div>

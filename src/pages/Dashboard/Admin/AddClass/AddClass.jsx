@@ -43,7 +43,6 @@ const AddClass = () => {
       selectedDays: data.selectedDays.map((day) => day.value), // Only values
       price: parseFloat(data.price),
       capacity: parseInt(data.capacity),
-      status: "pending",
       createdAt: new Date(),
     };
     mutation.mutate(classData);

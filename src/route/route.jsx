@@ -17,7 +17,6 @@ import TrainerBooking from "../pages/Dashboard/Member/TrainerBooking/TrainerBook
 import Payment from "../components/payment/payment";
 import ClassesPage from "../pages/Classes/ClassesPage";
 import AddClass from "../pages/Dashboard/Admin/AddClass/AddClass";
-import TrainerPrivateRoute from "./../routes/TrainerPrivateRoute";
 
 const router = createBrowserRouter([
   {
@@ -52,6 +51,7 @@ const router = createBrowserRouter([
           </PrivateRoute>
         ),
       },
+
       {
         path: "payment",
         element: (
@@ -89,9 +89,9 @@ const router = createBrowserRouter([
       {
         path: "add-class",
         element: (
-          <TrainerPrivateRoute>
+          <AdminPrivateRoute>
             <AddClass />
-          </TrainerPrivateRoute>
+          </AdminPrivateRoute>
         ),
       },
       {
