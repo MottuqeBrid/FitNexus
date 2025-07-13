@@ -186,6 +186,17 @@ const ClassesPage = () => {
                   <div className="absolute top-2 right-2 bg-primary text-white px-2 py-1 rounded-full text-xs font-semibold flex items-center gap-1">
                     <FaDollarSign />${cls.price || 0}
                   </div>
+                  {cls.status && (
+                    <div
+                      className={`absolute top-2 left-2 px-2 py-1 rounded-full text-xs font-semibold ${
+                        cls.status === "active"
+                          ? "bg-success text-white"
+                          : "bg-warning text-black"
+                      }`}
+                    >
+                      {cls.status.toUpperCase()}
+                    </div>
+                  )}
                 </figure>
 
                 <div className="card-body">
@@ -200,9 +211,35 @@ const ClassesPage = () => {
                     <div className="flex justify-between items-center text-sm">
                       <span className="text-gray-500">Trainer:</span>
                       <span className="font-medium">
-                        {cls.trainerName || "TBA"}
+                        {cls.trainerName || cls.customTrainerName || "TBA"}
                       </span>
                     </div>
+
+                    <div className="flex justify-between items-center text-sm">
+                      <span className="text-gray-500">Schedule:</span>
+                      <span className="font-medium">
+                        {cls.schedule || "Not scheduled"}
+                      </span>
+                    </div>
+
+                    <div className="flex justify-between items-center text-sm">
+                      <span className="text-gray-500">Days:</span>
+                      <div className="flex gap-1 flex-wrap">
+                        {cls.selectedDays && cls.selectedDays.length > 0 ? (
+                          cls.selectedDays.map((day, index) => (
+                            <span
+                              key={index}
+                              className="badge badge-outline badge-xs"
+                            >
+                              {day}
+                            </span>
+                          ))
+                        ) : (
+                          <span className="font-medium">Not specified</span>
+                        )}
+                      </div>
+                    </div>
+
                     <div className="flex justify-between items-center text-sm">
                       <span className="text-gray-500">Capacity:</span>
                       <span className="font-medium flex items-center gap-1">
@@ -210,15 +247,14 @@ const ClassesPage = () => {
                         {cls.capacity || "N/A"}
                       </span>
                     </div>
-                    {cls.totalBookings !== undefined && (
-                      <div className="flex justify-between items-center text-sm">
-                        <span className="text-gray-500">Bookings:</span>
-                        <span className="font-medium flex items-center gap-1">
-                          <FaEye />
-                          {cls.totalBookings || 0}
-                        </span>
-                      </div>
-                    )}
+
+                    <div className="flex justify-between items-center text-sm">
+                      <span className="text-gray-500">Enrolled:</span>
+                      <span className="font-medium flex items-center gap-1">
+                        <FaHeart />
+                        {cls.enrolled || 0}
+                      </span>
+                    </div>
                   </div>
 
                   {/* Like/Dislike Section */}
@@ -249,13 +285,20 @@ const ClassesPage = () => {
                       </button>
                     </div>
 
-                    <Link
-                      to={`/trainers/${cls?.selectedTrainer}`}
-                      className="btn btn-primary btn-sm flex items-center gap-1"
-                    >
-                      <FaEye />
-                      View Trainer
-                    </Link>
+                    {cls.selectedTrainer ? (
+                      <Link
+                        to={`/trainers/${cls.selectedTrainer}`}
+                        className="btn btn-primary btn-sm flex items-center gap-1"
+                      >
+                        <FaEye />
+                        View Trainer
+                      </Link>
+                    ) : (
+                      <div className="btn btn-disabled btn-sm flex items-center gap-1">
+                        <FaEye />
+                        No Trainer Assigned
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>

@@ -3,7 +3,10 @@ import useUserRole from "../../hooks/useUserRole";
 
 const DefaultDashboard = () => {
   const navigate = useNavigate();
-  const { role } = useUserRole();
+  const { role, loading } = useUserRole();
+  if (loading) {
+    return <div>Loading...</div>;
+  }
   if (!role) {
     return navigate("/login");
   }

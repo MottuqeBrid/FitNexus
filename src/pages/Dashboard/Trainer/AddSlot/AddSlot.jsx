@@ -157,7 +157,7 @@ const AddSlot = () => {
             </label>
             <input
               readOnly
-              className="input input-bordered bg-base-100"
+              className="input input-bordered bg-base-100 w-full"
               value={trainerData.fullName}
             />
           </div>
@@ -167,7 +167,7 @@ const AddSlot = () => {
             </label>
             <input
               readOnly
-              className="input input-bordered bg-base-100"
+              className="input input-bordered bg-base-100 w-full"
               value={trainerData.email}
             />
           </div>
@@ -177,7 +177,7 @@ const AddSlot = () => {
             </label>
             <input
               readOnly
-              className="input input-bordered bg-base-100"
+              className="input input-bordered bg-base-100 w-full"
               value={`${trainerData.age} years`}
             />
           </div>
@@ -187,7 +187,7 @@ const AddSlot = () => {
             </label>
             <input
               readOnly
-              className="input input-bordered bg-base-100"
+              className="input input-bordered bg-base-100 w-full"
               value={`${trainerData.yearsOfExperience} years`}
             />
           </div>
@@ -197,7 +197,7 @@ const AddSlot = () => {
       {/* Current Slots Display */}
       {trainerData.slots && trainerData.slots.length > 0 && (
         <div className="bg-base-200 p-4 rounded-lg mb-6">
-          <h3 className="text-lg font-semibold mb-3 text-secondary">
+          <h3 className="text-lg font-semibold mb-3 text-base">
             Current Slots ({trainerData.slots.length})
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -227,9 +227,7 @@ const AddSlot = () => {
       {/* Add Slot Form */}
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="bg-base-200 p-4 rounded-lg">
-          <h3 className="text-lg font-semibold mb-4 text-secondary">
-            Slot Details
-          </h3>
+          <h3 className="text-lg font-semibold mb-4 text-base">Slot Details</h3>
 
           {/* Day selection */}
           <div className="form-control">
@@ -245,7 +243,7 @@ const AddSlot = () => {
               placeholder="Select a day"
               isSearchable
               isClearable
-              className="react-select-container"
+              className="react-select-container w-full"
               classNamePrefix="select"
             />
           </div>
@@ -260,7 +258,7 @@ const AddSlot = () => {
               <input
                 name="slotName"
                 placeholder="e.g., Morning Cardio Session"
-                className="input input-bordered"
+                className="input input-bordered w-full"
                 value={formData.slotName}
                 onChange={handleChange}
               />
@@ -274,7 +272,7 @@ const AddSlot = () => {
               <input
                 name="slotTime"
                 placeholder="e.g., 06:00 AM - 07:00 AM"
-                className="input input-bordered"
+                className="input input-bordered w-full"
                 value={formData.slotTime}
                 onChange={handleChange}
               />
@@ -289,7 +287,7 @@ const AddSlot = () => {
               </span>
             </label>
             <Select
-              options={classes.map((cls) => ({
+              options={classes?.classes?.map((cls) => ({
                 label: cls.className || cls.name,
                 value: cls._id,
               }))}
@@ -298,7 +296,7 @@ const AddSlot = () => {
               placeholder="Select class"
               isSearchable
               isClearable
-              className="react-select-container"
+              className="react-select-container w-full"
               classNamePrefix="select"
             />
           </div>
@@ -312,7 +310,7 @@ const AddSlot = () => {
                 name="price"
                 type="number"
                 placeholder="0.00"
-                className="input input-bordered"
+                className="input input-bordered w-full"
                 value={formData.price}
                 onChange={handleChange}
                 min="0"
@@ -327,7 +325,7 @@ const AddSlot = () => {
                 name="capacity"
                 type="number"
                 placeholder="Max participants"
-                className="input input-bordered"
+                className="input input-bordered w-full"
                 value={formData.capacity}
                 onChange={handleChange}
                 min="1"
@@ -344,7 +342,7 @@ const AddSlot = () => {
             <textarea
               name="otherInfo"
               placeholder="Any additional details about this slot..."
-              className="textarea textarea-bordered"
+              className="textarea textarea-bordered w-full"
               rows={3}
               value={formData.otherInfo}
               onChange={handleChange}
