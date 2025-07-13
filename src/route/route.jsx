@@ -25,6 +25,7 @@ import { Activity } from "lucide-react";
 import ActivityLog from "./../pages/Dashboard/Member/ActivityLog/ActivityLog";
 import DefaultDashboard from "../pages/Dashboard/DefaultDashboard";
 import Balance from "../pages/Dashboard/Admin/Balance/Balance";
+import AddSlot from "../pages/Dashboard/Trainer/AddSlot/AddSlot";
 
 const router = createBrowserRouter([
   {
@@ -90,7 +91,14 @@ const router = createBrowserRouter([
         index: true,
         element: <DefaultDashboard />,
       },
-      {},
+      {
+        path: "add-slot",
+        element: (
+          <TrainerPrivateRoute>
+            <AddSlot />
+          </TrainerPrivateRoute>
+        ),
+      },
       {
         path: "be-a-trainer",
         element: (
