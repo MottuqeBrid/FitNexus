@@ -24,6 +24,7 @@ import MemberPrivateRoute from "./../routes/MemberPrivateRoute";
 import { Activity } from "lucide-react";
 import ActivityLog from "./../pages/Dashboard/Member/ActivityLog/ActivityLog";
 import DefaultDashboard from "../pages/Dashboard/DefaultDashboard";
+import Balance from "../pages/Dashboard/Admin/Balance/Balance";
 
 const router = createBrowserRouter([
   {
@@ -92,11 +93,23 @@ const router = createBrowserRouter([
       {},
       {
         path: "be-a-trainer",
-        element: <BeATrainer />,
+        element: (
+          <MemberPrivateRoute>
+            <BeATrainer />
+          </MemberPrivateRoute>
+        ),
       },
       {
         path: "my-classes",
         element: <TrainerSlotsTable />,
+      },
+      {
+        path: "balance",
+        element: (
+          <AdminPrivateRoute>
+            <Balance />
+          </AdminPrivateRoute>
+        ),
       },
       {
         path: "add-class",

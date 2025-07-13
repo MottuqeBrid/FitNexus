@@ -4,14 +4,16 @@ import useUserRole from "../../hooks/useUserRole";
 import Admin from "./Admin/Admin";
 import Trainer from "./Trainer/Trainer";
 import Member from "./Member/Member";
+import useAuth from "../../hooks/useAuth";
 
 const Dashboard = () => {
   const { role, loading } = useUserRole();
+  const { user, loading: userLoading } = useAuth();
   const navigate = useNavigate();
-  if (loading) {
+  if (loading && userLoading) {
     return <GymLoader />;
   }
-  if (!role) {
+  if (!role || !user) {
     return navigate("/login");
   } else if (role === "admin") {
     return <Admin />;

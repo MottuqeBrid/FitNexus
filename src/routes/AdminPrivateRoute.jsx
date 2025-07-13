@@ -3,16 +3,16 @@ import { useNavigate } from "react-router";
 import useUserRole from "../hooks/useUserRole";
 
 const AdminPrivateRoute = ({ children }) => {
-  const { role, isLoading } = useUserRole();
+  const { role, loading } = useUserRole();
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!isLoading && role !== "admin") {
+    if (!loading && role !== "admin") {
       navigate("/unauthorized", { replace: true });
     }
-  }, [role, isLoading, navigate]);
+  }, [role, loading, navigate]);
 
-  if (isLoading || role !== "admin") {
+  if (loading || role !== "admin") {
     return (
       <div className="flex justify-center items-center min-h-screen">
         <span className="loading loading-spinner loading-lg"></span>

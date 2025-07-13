@@ -3,14 +3,17 @@ import useUserRole from "../hooks/useUserRole";
 import { useEffect } from "react";
 
 const TrainerPrivateRoute = ({ children }) => {
-  const { role } = useUserRole();
+  const { role, loading } = useUserRole();
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (role !== "trainer") {
+    if (loading) {
+      return;
+    }
+    if (!loading && role !== "trainer") {
       return navigate("/unauthorized");
     }
-  }, [role, navigate]);
+  }, [role, navigate, loading]);
 
   return children;
 };

@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import Swal from "sweetalert2";
+import useAxiosSecure from "../../../hooks/useAxiosSecure";
 
 const Newsletter = () => {
   const [formData, setFormData] = useState({ name: "", email: "" });
+  const axiosSecure = useAxiosSecure();
 
   const handleChange = (e) => {
     setFormData((prev) => ({
@@ -22,13 +24,9 @@ const Newsletter = () => {
     }
 
     try {
-      const res = await fetch("https://your-server.com/api/newsletter", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
+      const res = await axiosSecure.post("/newsletter", formData);
 
-      if (res.ok) {
+      if (res.data.id) {
         Swal.fire({
           icon: "success",
           title: "Subscribed!",
@@ -38,14 +36,21 @@ const Newsletter = () => {
         });
         setFormData({ name: "", email: "" });
       } else {
-        throw new Error("Failed to subscribe");
+        Swal.fire({
+          icon: "error",
+          title: "Oops!",
+          text: res.data.message,
+        });
       }
     } catch (err) {
+      console.log(err);
       Swal.fire({
         icon: "error",
         title: "Oops!",
-        text: err.message,
+        text: err.response?.data?.message || "Something went wrong!",
       });
+    } finally {
+      setFormData({ name: "", email: "" });
     }
   };
 
