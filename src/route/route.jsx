@@ -25,6 +25,7 @@ import ActivityLog from "./../pages/Dashboard/Member/ActivityLog/ActivityLog";
 import DefaultDashboard from "../pages/Dashboard/DefaultDashboard";
 import Balance from "../pages/Dashboard/Admin/Balance/Balance";
 import AddSlot from "../pages/Dashboard/Trainer/AddSlot/AddSlot";
+import ForumPage from "../pages/Dashboard/ForumPage/ForumPage";
 
 const router = createBrowserRouter([
   {
@@ -109,6 +110,10 @@ const router = createBrowserRouter([
       {
         path: "my-classes",
         element: <TrainerSlotsTable />,
+      },
+      {
+        path: "add-forum",
+        element: <ForumPage />,
       },
       {
         path: "balance",
