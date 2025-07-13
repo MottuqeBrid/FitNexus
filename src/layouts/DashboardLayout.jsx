@@ -1,18 +1,26 @@
 import { Outlet } from "react-router";
-import SideNavigationSeparator from "../pages/Dashboard/SideNavigationSeparator/SideNavigationSeparator";
+import SideNavigationSeparator from "../pages/Dashboard/SideNavigation/SideNavigation";
 import Navbar from "../components/Navbar";
+import SideNavigation from "../pages/Dashboard/SideNavigation/SideNavigation";
 
 const DashboardLayout = () => {
   return (
-    <div className="">
-      <div className="">
-        <SideNavigationSeparator />
+    <div className="min-h-screen flex flex-col lg:flex-row">
+      {/* Sidebar */}
+      <div className="lg:w-64">
+        <SideNavigation />
       </div>
-      <main className="border w-full">
+
+      {/* Main Content */}
+      <div className="flex-1 flex flex-col">
+        {/* Top Navbar */}
         <Navbar />
-        <h1>content</h1>
-        <Outlet />
-      </main>
+
+        {/* Outlet Content */}
+        <main className="flex-1 p-6 bg-base-200">
+          <Outlet />
+        </main>
+      </div>
     </div>
   );
 };

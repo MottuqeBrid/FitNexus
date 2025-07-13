@@ -17,6 +17,13 @@ import TrainerBooking from "../pages/Dashboard/Member/TrainerBooking/TrainerBook
 import Payment from "../components/payment/payment";
 import ClassesPage from "../pages/Classes/ClassesPage";
 import AddClass from "../pages/Dashboard/Admin/AddClass/AddClass";
+import NewsletterSubscribers from "../pages/Dashboard/Admin/NewsletterSubscribers/NewsletterSubscribers";
+import TrainerPrivateRoute from "./../routes/TrainerPrivateRoute";
+import ManageSlots from "../pages/Dashboard/Trainer/ManageSlots/ManageSlots";
+import MemberPrivateRoute from "./../routes/MemberPrivateRoute";
+import { Activity } from "lucide-react";
+import ActivityLog from "./../pages/Dashboard/Member/ActivityLog/ActivityLog";
+import DefaultDashboard from "../pages/Dashboard/DefaultDashboard";
 
 const router = createBrowserRouter([
   {
@@ -79,6 +86,11 @@ const router = createBrowserRouter([
     ),
     children: [
       {
+        index: true,
+        element: <DefaultDashboard />,
+      },
+      {},
+      {
         path: "be-a-trainer",
         element: <BeATrainer />,
       },
@@ -95,11 +107,35 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: "trainers-application",
+        path: "all-trainers",
         element: (
           <AdminPrivateRoute>
             <AppliedTrainers />
           </AdminPrivateRoute>
+        ),
+      },
+      {
+        path: "newsletter-subscribers",
+        element: (
+          <AdminPrivateRoute>
+            <NewsletterSubscribers />
+          </AdminPrivateRoute>
+        ),
+      },
+      {
+        path: "activity-log",
+        element: (
+          <MemberPrivateRoute>
+            <ActivityLog />
+          </MemberPrivateRoute>
+        ),
+      },
+      {
+        path: "manage-slots",
+        element: (
+          <TrainerPrivateRoute>
+            <ManageSlots />
+          </TrainerPrivateRoute>
         ),
       },
       {
