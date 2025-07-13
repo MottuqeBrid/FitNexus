@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router";
+import { Outlet, useNavigate } from "react-router";
 import useUserRole from "../../hooks/useUserRole";
 
 const DefaultDashboard = () => {
@@ -10,15 +10,7 @@ const DefaultDashboard = () => {
   if (!role) {
     return navigate("/login");
   }
-  if (role === "admin") {
-    return navigate("/dashboard/newsletter-subscribers");
-  }
-  if (role === "trainer") {
-    return navigate("/dashboard/manage-slots");
-  }
-  if (role === "member") {
-    return navigate("/dashboard/activity-log");
-  }
+  return <Outlet />;
 };
 
 export default DefaultDashboard;

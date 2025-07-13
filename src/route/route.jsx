@@ -22,10 +22,14 @@ import NewsletterSubscribers from "../pages/Dashboard/Admin/NewsletterSubscriber
 import TrainerPrivateRoute from "./../routes/TrainerPrivateRoute";
 import ManageSlots from "../pages/Dashboard/Trainer/ManageSlots/ManageSlots";
 import ActivityLog from "./../pages/Dashboard/Member/ActivityLog/ActivityLog";
-import DefaultDashboard from "../pages/Dashboard/DefaultDashboard";
 import Balance from "../pages/Dashboard/Admin/Balance/Balance";
 import AddSlot from "../pages/Dashboard/Trainer/AddSlot/AddSlot";
 import ForumPage from "../pages/Dashboard/ForumPage/ForumPage";
+import Community from "../pages/Community/Community";
+import PrivateForumPage from "./../pages/Dashboard/ForumPage/PrivateForumPage";
+import Profile from "../pages/Dashboard/Profile/Profile";
+import BookedTrainer from "../pages/Dashboard/Member/BookedTrainer/BookedTrainer";
+import Review from "../pages/Dashboard/Trainer/Review/Review";
 
 const router = createBrowserRouter([
   {
@@ -51,6 +55,10 @@ const router = createBrowserRouter([
       {
         path: "trainers",
         element: <AllTrainers />,
+      },
+      {
+        path: "community",
+        element: <Community />,
       },
       {
         path: "trainers/:id",
@@ -89,7 +97,7 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <DefaultDashboard />,
+        element: <Profile />,
       },
       {
         path: "add-slot",
@@ -113,7 +121,11 @@ const router = createBrowserRouter([
       },
       {
         path: "add-forum",
-        element: <ForumPage />,
+        element: (
+          <PrivateForumPage>
+            <ForumPage />
+          </PrivateForumPage>
+        ),
       },
       {
         path: "balance",
@@ -132,11 +144,27 @@ const router = createBrowserRouter([
         ),
       },
       {
+        path: "booked-trainer",
+        element: (
+          <MemberPrivateRoute>
+            <BookedTrainer />
+          </MemberPrivateRoute>
+        ),
+      },
+      {
         path: "all-trainers",
         element: (
           <AdminPrivateRoute>
             <AppliedTrainers />
           </AdminPrivateRoute>
+        ),
+      },
+      {
+        path: "review",
+        element: (
+          <TrainerPrivateRoute>
+            <Review />
+          </TrainerPrivateRoute>
         ),
       },
       {
@@ -155,6 +183,7 @@ const router = createBrowserRouter([
           </MemberPrivateRoute>
         ),
       },
+
       {
         path: "manage-slots",
         element: (

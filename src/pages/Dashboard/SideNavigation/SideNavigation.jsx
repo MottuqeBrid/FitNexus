@@ -27,13 +27,13 @@ import useUserRole from "../../../hooks/useUserRole";
 import "./SideNavigation.css";
 
 const SideNavigation = () => {
-  const { user, logout } = useAuth();
+  const { user, logOut } = useAuth();
   const { role: userRole, loading: isLoading } = useUserRole();
   const location = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const handleLogout = () => {
-    logout();
+    logOut();
   };
 
   const toggleMobileMenu = () => {
@@ -42,14 +42,7 @@ const SideNavigation = () => {
 
   // Navigation items based on user role
   const getNavigationItems = () => {
-    const commonItems = [
-      // {
-      //   path: "/dashboard",
-      //   name: "Dashboard Home",
-      //   icon: FaTachometerAlt,
-      //   color: "text-blue-500",
-      // },
-    ];
+    const commonItems = [];
 
     if (userRole === "admin") {
       return [
@@ -103,6 +96,12 @@ const SideNavigation = () => {
           color: "text-blue-600",
         },
         {
+          path: "/dashboard/review",
+          name: "Reviews",
+          icon: FaPlus,
+          color: "text-green-600",
+        },
+        {
           path: "/dashboard/add-slot",
           name: "Add New Slot",
           icon: FaPlus,
@@ -132,12 +131,7 @@ const SideNavigation = () => {
           icon: FaHistory,
           color: "text-yellow-500",
         },
-        {
-          path: "/dashboard/profile",
-          name: "Profile",
-          icon: FaUser,
-          color: "text-blue-500",
-        },
+
         {
           path: "/dashboard/booked-trainer",
           name: "Booked Trainers",
@@ -285,14 +279,14 @@ const SideNavigation = () => {
 
         {/* Footer */}
         <div className="p-4 border-t border-base-300 space-y-2">
-          {/* Settings Link */}
+          {/* Profile Link */}
           <Link
-            to="/dashboard/settings"
+            to="/dashboard"
             onClick={() => setIsMobileMenuOpen(false)}
             className="flex items-center gap-3 p-3 rounded-lg transition-all duration-200 hover:bg-base-300 text-base-content hover:text-primary"
           >
-            <FaCog className="text-lg text-gray-500" />
-            <span className="font-medium text-sm">Settings</span>
+            <FaUser className="text-lg text-gray-500" />
+            <span className="font-medium text-sm">Profile</span>
           </Link>
 
           {/* Logout Button */}
@@ -304,34 +298,6 @@ const SideNavigation = () => {
             <span className="font-medium text-sm">Logout</span>
           </button>
         </div>
-
-        {/* Role Badge at Bottom */}
-        {/* <div className="p-4 bg-gradient-to-r from-base-300 to-base-200">
-          <div className="text-center">
-            <p className="text-xs text-gray-600 mb-2">Current Role</p>
-            <div
-              className={`
-              role-badge badge badge-lg font-bold tracking-wider
-              ${
-                userRole === "admin"
-                  ? "badge-error shadow-lg"
-                  : userRole === "trainer"
-                  ? "badge-warning shadow-lg"
-                  : "badge-info shadow-lg"
-              }
-            `}
-            >
-              ⭐ {userRole?.toUpperCase() || "MEMBER"}
-            </div>
-            <p className="text-xs text-gray-500 mt-1">
-              {userRole === "admin"
-                ? "Full Access"
-                : userRole === "trainer"
-                ? "Manage Classes"
-                : "Basic Access"}
-            </p>
-          </div>
-        </div> */}
       </div>
 
       {/* Content Spacer for Desktop */}

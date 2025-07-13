@@ -1,23 +1,24 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import useUserRole from "../../../hooks/useUserRole";
 import { useNavigate } from "react-router";
+import Loading from "../../../Loading/Loading";
 
 const PrivateForumPage = ({ children }) => {
   const { role, loading } = useUserRole();
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!loading && (role !== "admin" || role !== "trainer")) {
+    if (!loading && role !== "admin" && role !== "trainer") {
       navigate("/unauthorized", { replace: true });
     }
   }, [role, loading, navigate]);
 
-  if (loading || (role !== "admin" && role !== "trainer")) {
-    return (
-      <div className="flex justify-center items-center min-h-screen">
-        <span className="loading loading-spinner loading-lg"></span>
-      </div>
-    );
+  if (loading) {
+    return <Loading />;
+  }
+
+  if (role !== "admin" && role !== "trainer") {
+    return <Loading />;
   }
 
   return children;
