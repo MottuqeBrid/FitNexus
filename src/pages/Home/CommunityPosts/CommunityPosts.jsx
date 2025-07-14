@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import { Link } from "react-router";
 import { FaHeart, FaComment, FaShare, FaClock, FaUser } from "react-icons/fa";
+import useAuth from "./../../../hooks/useAuth";
 
 const CommunityPosts = () => {
+  const { user } = useAuth();
   const [posts, setPosts] = useState([
     {
       id: 1,
@@ -26,7 +28,7 @@ const CommunityPosts = () => {
       snippet:
         "Stretching isn't just for flexibility—it speeds up recovery and prevents injury. Here's your complete guide...",
       image:
-        "https://images.unsplash.com/photo-1506629905607-53e103a0265d?w=400&h=300&fit=crop",
+        "https://i.ytimg.com/vi/exzv4-eXUL4/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAcaWN_Kr05fQ_hdBlrSPOFlxnEtw",
       author: "Mike Chen",
       avatar:
         "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop&crop=face",
@@ -265,17 +267,19 @@ const CommunityPosts = () => {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
-                to="/forum"
+                to="/classes"
                 className="btn btn-primary btn-lg px-8 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
               >
                 Explore All Posts
               </Link>
-              <Link
-                to="/forum/create"
-                className="btn btn-outline btn-lg px-8 rounded-full hover:shadow-lg transform hover:scale-105 transition-all duration-300"
-              >
-                Share Your Story
-              </Link>
+              {!user && (
+                <Link
+                  to="/register"
+                  className="btn btn-outline btn-lg px-8 rounded-full hover:shadow-lg transform hover:scale-105 transition-all duration-300"
+                >
+                  Share Your Story
+                </Link>
+              )}
             </div>
           </div>
         </div>
