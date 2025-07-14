@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router";
 import {
   FaThumbsUp,
@@ -10,6 +10,9 @@ import {
   FaSearch,
   FaDumbbell,
   FaHeart,
+  FaFilter,
+  FaSortAmountDown,
+  FaSortAmountUp,
 } from "react-icons/fa";
 import Swal from "sweetalert2";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
@@ -22,14 +25,29 @@ const ClassesPage = () => {
   const queryClient = useQueryClient();
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState("all"); // all, active, inactive
+  const [sortBy, setSortBy] = useState("newest"); // newest, oldest, price-low, price-high, popular
+  const [priceRange, setPriceRange] = useState("all"); // all, 0-50, 50-100, 100+
   const limit = 6;
 
+  // Reset page to 1 when search or filter changes
+  useEffect(() => {
+    setPage(1);
+  }, [search, filter, sortBy, priceRange]);
+
   const { data, isLoading, isError } = useQuery({
-    queryKey: ["classes", page, search],
+    queryKey: ["classes", page, search, filter, sortBy, priceRange],
     queryFn: async () => {
-      const res = await axiosSecure.get(
-        `/classes?page=${page}&limit=${limit}&search=${search}`
-      );
+      const params = new URLSearchParams({
+        page: page.toString(),
+        limit: limit.toString(),
+        search: search,
+        status: filter,
+        sortBy: sortBy,
+        priceRange: priceRange,
+      });
+
+      const res = await axiosSecure.get(`/classes?${params.toString()}`);
       return res.data;
     },
     keepPreviousData: true,
@@ -107,11 +125,39 @@ const ClassesPage = () => {
     interactionMutation.mutate({ classId, type: "dislike" });
   };
 
-  if (isLoading) return <div className="loading loading-lg mx-auto" />;
-  if (isError)
-    return <p className="text-red-500 text-center">Something went wrong.</p>;
+  const clearAllFilters = () => {
+    setSearch("");
+    setFilter("all");
+    setSortBy("newest");
+    setPriceRange("all");
+  };
 
-  const { classes = [], totalPages = 1 } = data || {};
+  const hasActiveFilters =
+    search || filter !== "all" || sortBy !== "newest" || priceRange !== "all";
+
+  if (isLoading)
+    return (
+      <div className="flex justify-center items-center min-h-[50vh]">
+        <div className="loading loading-lg"></div>
+      </div>
+    );
+
+  if (isError)
+    return (
+      <div className="text-center py-12">
+        <p className="text-red-500 text-lg">
+          Something went wrong loading classes.
+        </p>
+        <button
+          className="btn btn-outline mt-4"
+          onClick={() => window.location.reload()}
+        >
+          Try Again
+        </button>
+      </div>
+    );
+
+  const { classes = [], totalPages = 1, totalClasses = 0 } = data || {};
 
   return (
     <div className="p-6 max-w-7xl mx-auto">
@@ -127,36 +173,199 @@ const ClassesPage = () => {
         </p>
       </div>
 
-      {/* Search Section */}
-      <div className="mb-8 flex flex-col sm:flex-row gap-4 items-center justify-between">
-        <div className="w-full sm:w-auto">
-          <div className="relative">
-            <FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
-            <input
-              type="text"
-              placeholder="Search classes..."
-              className="input input-bordered w-full max-w-md pl-10"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
+      {/* Enhanced Search and Filter Section */}
+      <div className="mb-8 space-y-4">
+        {/* Search Bar */}
+        <div className="flex flex-col lg:flex-row gap-4 items-start lg:items-center justify-between">
+          <div className="w-full lg:w-auto lg:flex-1 lg:max-w-md">
+            <div className="relative">
+              <FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+              <input
+                type="text"
+                placeholder="Search classes by name..."
+                className="input input-bordered w-full pl-10 pr-4"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+              {search && (
+                <button
+                  onClick={() => setSearch("")}
+                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                >
+                  ✕
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Results Count and Clear Filters */}
+          <div className="flex items-center gap-4">
+            <div className="text-sm text-gray-600 bg-base-200 px-4 py-2 rounded-lg">
+              {totalClasses} {totalClasses === 1 ? "class" : "classes"} found
+            </div>
+            {hasActiveFilters && (
+              <button
+                onClick={clearAllFilters}
+                className="btn btn-sm btn-outline btn-error"
+              >
+                Clear All Filters
+              </button>
+            )}
           </div>
         </div>
-        <div className="text-sm text-gray-600 bg-base-200 px-4 py-2 rounded-lg">
-          {data?.totalClasses ? `${data.totalClasses} classes found` : ""}
+
+        {/* Filter Controls */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 bg-base-200 rounded-lg">
+          {/* Status Filter */}
+          <div className="form-control">
+            <label className="label">
+              <span className="label-text font-medium flex items-center gap-2">
+                <FaFilter className="text-primary" />
+                Status
+              </span>
+            </label>
+            <select
+              className="select select-bordered select-sm"
+              value={filter}
+              onChange={(e) => setFilter(e.target.value)}
+            >
+              <option value="all">All Classes</option>
+              <option value="active">Active Classes</option>
+              <option value="inactive">Inactive Classes</option>
+            </select>
+          </div>
+
+          {/* Price Range Filter */}
+          <div className="form-control">
+            <label className="label">
+              <span className="label-text font-medium flex items-center gap-2">
+                <FaDollarSign className="text-success" />
+                Price Range
+              </span>
+            </label>
+            <select
+              className="select select-bordered select-sm"
+              value={priceRange}
+              onChange={(e) => setPriceRange(e.target.value)}
+            >
+              <option value="all">All Prices</option>
+              <option value="0-50">$0 - $50</option>
+              <option value="50-100">$50 - $100</option>
+              <option value="100+">$100+</option>
+            </select>
+          </div>
+
+          {/* Sort By */}
+          <div className="form-control">
+            <label className="label">
+              <span className="label-text font-medium flex items-center gap-2">
+                <FaSortAmountDown className="text-info" />
+                Sort By
+              </span>
+            </label>
+            <select
+              className="select select-bordered select-sm"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+            >
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="popular">Most Popular</option>
+              <option value="alphabetical">A-Z</option>
+            </select>
+          </div>
+
+          {/* Quick Filters */}
+          <div className="form-control">
+            <label className="label">
+              <span className="label-text font-medium">Quick Filters</span>
+            </label>
+            <div className="flex gap-2 flex-wrap">
+              <button
+                onClick={() => setSortBy("popular")}
+                className={`btn btn-xs ${
+                  sortBy === "popular" ? "btn-primary" : "btn-outline"
+                }`}
+              >
+                Popular
+              </button>
+              <button
+                onClick={() => setPriceRange("0-50")}
+                className={`btn btn-xs ${
+                  priceRange === "0-50" ? "btn-success" : "btn-outline"
+                }`}
+              >
+                Budget
+              </button>
+            </div>
+          </div>
         </div>
+
+        {/* Active Filters Display */}
+        {hasActiveFilters && (
+          <div className="flex flex-wrap gap-2 items-center">
+            <span className="text-sm font-medium text-gray-600">
+              Active filters:
+            </span>
+            {search && (
+              <div className="badge badge-primary gap-1">
+                Search: "{search}"
+                <button onClick={() => setSearch("")} className="ml-1">
+                  ✕
+                </button>
+              </div>
+            )}
+            {filter !== "all" && (
+              <div className="badge badge-secondary gap-1">
+                Status: {filter}
+                <button onClick={() => setFilter("all")} className="ml-1">
+                  ✕
+                </button>
+              </div>
+            )}
+            {priceRange !== "all" && (
+              <div className="badge badge-success gap-1">
+                Price: ${priceRange}
+                <button onClick={() => setPriceRange("all")} className="ml-1">
+                  ✕
+                </button>
+              </div>
+            )}
+            {sortBy !== "newest" && (
+              <div className="badge badge-info gap-1">
+                Sort: {sortBy}
+                <button onClick={() => setSortBy("newest")} className="ml-1">
+                  ✕
+                </button>
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
-      {classes.length === 0 ? (
+      {/* Loading State */}
+      {isLoading && (
+        <div className="flex justify-center items-center py-12">
+          <div className="loading loading-lg"></div>
+          <span className="ml-4">Loading classes...</span>
+        </div>
+      )}
+
+      {/* Classes Grid */}
+      {!isLoading && classes.length === 0 ? (
         <div className="text-center py-12">
           <FaDumbbell className="text-6xl text-gray-300 mx-auto mb-4" />
+          <h3 className="text-xl font-semibold mb-2">No Classes Found</h3>
           <p className="text-gray-600 text-lg mb-4">
-            {search
-              ? "No classes found matching your search."
-              : "No classes available."}
+            {hasActiveFilters
+              ? "No classes match your current filters."
+              : "No classes available at the moment."}
           </p>
-          {search && (
-            <button className="btn btn-outline" onClick={() => setSearch("")}>
-              Clear Search
+          {hasActiveFilters && (
+            <button className="btn btn-primary" onClick={clearAllFilters}>
+              Clear All Filters
             </button>
           )}
         </div>
@@ -170,7 +379,7 @@ const ClassesPage = () => {
             return (
               <div
                 key={cls._id}
-                className="card bg-base-100 shadow-lg hover:shadow-xl transition-shadow duration-300"
+                className="card bg-base-100 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
               >
                 <figure className="relative">
                   <img
@@ -307,59 +516,65 @@ const ClassesPage = () => {
         </div>
       )}
 
-      {/* Pagination */}
+      {/* Enhanced Pagination */}
       {totalPages > 1 && (
-        <div className="flex flex-col sm:flex-row justify-center items-center mt-12 gap-4">
-          {/* Previous Button */}
-          <button
-            onClick={() => setPage(page - 1)}
-            disabled={page === 1}
-            className="btn btn-outline btn-sm flex items-center gap-2"
-          >
-            Previous
-          </button>
-
-          {/* Page Numbers */}
-          <div className="flex gap-2 flex-wrap justify-center">
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => {
-              // Show first page, last page, current page, and pages around current page
-              if (
-                p === 1 ||
-                p === totalPages ||
-                (p >= page - 1 && p <= page + 1)
-              ) {
-                return (
-                  <button
-                    key={p}
-                    onClick={() => setPage(p)}
-                    className={`btn btn-sm ${
-                      page === p ? "btn-primary" : "btn-outline"
-                    }`}
-                  >
-                    {p}
-                  </button>
-                );
-              }
-              // Show ellipsis
-              if (p === page - 2 || p === page + 2) {
-                return (
-                  <span key={p} className="px-2 py-1 text-gray-500">
-                    ...
-                  </span>
-                );
-              }
-              return null;
-            })}
+        <div className="flex flex-col items-center mt-12 gap-4">
+          <div className="text-sm text-gray-600">
+            Page {page} of {totalPages} ({totalClasses} total classes)
           </div>
 
-          {/* Next Button */}
-          <button
-            onClick={() => setPage(page + 1)}
-            disabled={page === totalPages}
-            className="btn btn-outline btn-sm flex items-center gap-2"
-          >
-            Next
-          </button>
+          <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
+            {/* Previous Button */}
+            <button
+              onClick={() => setPage(page - 1)}
+              disabled={page === 1}
+              className="btn btn-outline btn-sm flex items-center gap-2 disabled:opacity-50"
+            >
+              Previous
+            </button>
+
+            {/* Page Numbers */}
+            <div className="flex gap-2 flex-wrap justify-center">
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => {
+                // Show first page, last page, current page, and pages around current page
+                if (
+                  p === 1 ||
+                  p === totalPages ||
+                  (p >= page - 1 && p <= page + 1)
+                ) {
+                  return (
+                    <button
+                      key={p}
+                      onClick={() => setPage(p)}
+                      className={`btn btn-sm ${
+                        page === p ? "btn-primary" : "btn-outline"
+                      }`}
+                    >
+                      {p}
+                    </button>
+                  );
+                }
+                // Show ellipsis
+                if (p === page - 2 || p === page + 2) {
+                  return (
+                    <span key={p} className="px-2 py-1 text-gray-500">
+                      ...
+                    </span>
+                  );
+                }
+                return null;
+              })}
+            </div>
+
+            {/* Next Button */}
+            <button
+              onClick={() => setPage(page + 1)}
+              disabled={page === totalPages}
+              className="btn btn-outline btn-sm flex items-center gap-2 disabled:opacity-50"
+            >
+              Next
+            </button>
+          </div>
         </div>
       )}
     </div>

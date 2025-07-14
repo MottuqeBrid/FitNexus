@@ -9,7 +9,12 @@ import {
   FaHeart,
   FaSearch,
   FaFilter,
+  FaCrown,
+  FaDumbbell,
+  FaUserTie,
+  FaStar,
 } from "react-icons/fa";
+import { IoIosPerson } from "react-icons/io";
 import { useNavigate } from "react-router";
 import Swal from "sweetalert2";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
@@ -45,7 +50,7 @@ const Community = () => {
   const fetchPosts = async () => {
     setLoading(true);
     try {
-      // Fetch all posts (no author filter for public view)
+      // Fetch all posts with author role information
       const res = await axiosSecure.get(`/forum/posts?page=${page}&limit=6`);
       setPosts(res.data.posts);
       setTotalPages(res.data.totalPages || Math.ceil(res.data.total / 6));
@@ -81,12 +86,11 @@ const Community = () => {
     setVotingPost(postId);
     try {
       const response = await axiosSecure.patch(`/forum/vote/${postId}`, {
-        userId: user.email, // Using email as userId
+        userId: user.email,
         voteType: voteType,
       });
 
       if (response.data.success) {
-        // Refresh posts to get updated vote counts
         fetchPosts();
         Swal.fire({
           icon: "success",
@@ -114,6 +118,107 @@ const Community = () => {
     } finally {
       setVotingPost(null);
     }
+  };
+
+  // Get role badge component
+  // eslint-disable-next-line no-unused-vars
+  const getRoleBadge = (authorRole, authorEmail) => {
+    if (!authorRole) return null;
+
+    const roleConfig = {
+      admin: {
+        icon: FaCrown,
+        text: "Admin",
+        bgColor: "bg-gradient-to-r from-yellow-400 to-yellow-600",
+        textColor: "text-white",
+        borderColor: "border-yellow-500",
+        title: "Site Administrator",
+      },
+      trainer: {
+        icon: FaDumbbell,
+        text: "Trainer",
+        bgColor: "bg-gradient-to-r from-blue-500 to-blue-700",
+        textColor: "text-white",
+        borderColor: "border-blue-500",
+        title: "Certified Trainer",
+      },
+      moderator: {
+        icon: IoIosPerson,
+        text: "Moderator",
+        bgColor: "bg-gradient-to-r from-green-500 to-green-700",
+        textColor: "text-white",
+        borderColor: "border-green-500",
+        title: "Community Moderator",
+      },
+    };
+
+    const config = roleConfig[authorRole.toLowerCase()];
+    if (!config) return null;
+
+    const IconComponent = config.icon;
+
+    return (
+      <div
+        className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold border-2 ${config.bgColor} ${config.textColor} ${config.borderColor} shadow-lg`}
+        title={config.title}
+      >
+        <IconComponent className="text-xs" />
+        <span>{config.text}</span>
+      </div>
+    );
+  };
+
+  // Get author display with enhanced styling for special roles
+  const getAuthorDisplay = (post) => {
+    const hasSpecialRole =
+      post.authorRole &&
+      ["admin", "trainer", "moderator"].includes(post.authorRole.toLowerCase());
+
+    return (
+      <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2">
+          {/* Author Avatar */}
+          <div
+            className={`w-8 h-8 rounded-full flex items-center justify-center ${
+              hasSpecialRole
+                ? "bg-gradient-to-r from-primary to-secondary text-white ring-2 ring-primary/30"
+                : "bg-base-300 text-base-content"
+            }`}
+          >
+            {post.authorPhoto ? (
+              <img
+                src={post.authorPhoto}
+                alt={post.author}
+                className="w-full h-full rounded-full object-cover"
+              />
+            ) : (
+              <FaUser className="text-xs" />
+            )}
+          </div>
+
+          {/* Author Name */}
+          <span
+            className={`font-medium ${
+              hasSpecialRole
+                ? "text-primary font-semibold"
+                : "text-base-content"
+            }`}
+          >
+            {post.author || "Anonymous"}
+          </span>
+        </div>
+
+        {/* Role Badge */}
+        {getRoleBadge(post.authorRole, post.authorEmail)}
+
+        {/* Verified Badge for Special Roles */}
+        {hasSpecialRole && (
+          <div className="flex items-center" title="Verified Account">
+            <FaStar className="text-yellow-500 text-xs" />
+          </div>
+        )}
+      </div>
+    );
   };
 
   // Filter posts based on search and category
@@ -211,6 +316,27 @@ const Community = () => {
           </div>
         </div>
 
+        {/* Role Legend */}
+        <div className="bg-base-100 rounded-lg shadow-md p-4 mb-6">
+          <h4 className="text-sm font-semibold mb-3 text-base-content/70">
+            Community Roles:
+          </h4>
+          <div className="flex flex-wrap gap-4 text-sm">
+            <div className="flex items-center gap-2">
+              {getRoleBadge("admin")}
+              <span className="text-base-content/60">Site Administrator</span>
+            </div>
+            <div className="flex items-center gap-2">
+              {getRoleBadge("trainer")}
+              <span className="text-base-content/60">Certified Trainer</span>
+            </div>
+            <div className="flex items-center gap-2">
+              {getRoleBadge("moderator")}
+              <span className="text-base-content/60">Community Moderator</span>
+            </div>
+          </div>
+        </div>
+
         {/* Loading State */}
         {loading ? (
           <div className="flex justify-center items-center py-20">
@@ -245,96 +371,122 @@ const Community = () => {
               </div>
             ) : (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {filteredPosts.map((post) => (
-                  <div
-                    key={post._id}
-                    className="bg-base-100 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden"
-                  >
-                    {/* Post Header */}
-                    <div className="p-6">
-                      <div className="flex items-start justify-between mb-4">
-                        <div className="flex-1">
-                          <h3 className="text-xl font-bold mb-2 text-base-content">
-                            {post.title}
-                          </h3>
-                          <div className="flex items-center gap-4 text-sm text-base-content/60">
-                            <div className="flex items-center gap-1">
-                              <FaUser className="text-xs" />
-                              <span>{post.author || "Anonymous"}</span>
+                {filteredPosts.map((post) => {
+                  const hasSpecialRole =
+                    post.authorRole &&
+                    ["admin", "trainer", "moderator"].includes(
+                      post.authorRole.toLowerCase()
+                    );
+
+                  return (
+                    <div
+                      key={post._id}
+                      className={`bg-base-100 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden ${
+                        hasSpecialRole ? "ring-2 ring-primary/20 shadow-lg" : ""
+                      }`}
+                    >
+                      {/* Special Role Header Bar */}
+                      {hasSpecialRole && (
+                        <div
+                          className={`h-1 ${
+                            post.authorRole?.toLowerCase() === "admin"
+                              ? "bg-gradient-to-r from-yellow-400 to-yellow-600"
+                              : post.authorRole?.toLowerCase() === "trainer"
+                              ? "bg-gradient-to-r from-blue-500 to-blue-700"
+                              : "bg-gradient-to-r from-green-500 to-green-700"
+                          }`}
+                        />
+                      )}
+
+                      {/* Post Header */}
+                      <div className="p-6">
+                        <div className="flex items-start justify-between mb-4">
+                          <div className="flex-1">
+                            <h3 className="text-xl font-bold mb-3 text-base-content">
+                              {post.title}
+                            </h3>
+
+                            {/* Enhanced Author Section */}
+                            <div className="flex items-center justify-between mb-2">
+                              {getAuthorDisplay(post)}
+
+                              {/* Category Badge */}
+                              {post.category && (
+                                <span
+                                  className={`badge ${getCategoryColor(
+                                    post.category
+                                  )} badge-sm`}
+                                >
+                                  <FaTag className="mr-1 text-xs" />
+                                  {post.category}
+                                </span>
+                              )}
                             </div>
-                            <div className="flex items-center gap-1">
+
+                            {/* Date */}
+                            <div className="flex items-center gap-1 text-sm text-base-content/60">
                               <FaCalendarAlt className="text-xs" />
                               <span>{formatDate(post.createdAt)}</span>
                             </div>
                           </div>
                         </div>
-                        {post.category && (
-                          <span
-                            className={`badge ${getCategoryColor(
-                              post.category
-                            )} badge-sm`}
-                          >
-                            <FaTag className="mr-1 text-xs" />
-                            {post.category}
-                          </span>
-                        )}
-                      </div>
 
-                      {/* Post Content */}
-                      <div className="mb-6">
-                        <p className="text-base-content/80 leading-relaxed">
-                          {post.content.length > 200
-                            ? `${post.content.substring(0, 200)}...`
-                            : post.content}
-                        </p>
-                      </div>
-
-                      {/* Post Actions */}
-                      <div className="flex items-center justify-between pt-4 border-t border-base-300">
-                        {/* Voting */}
-                        <div className="flex items-center gap-3">
-                          <button
-                            onClick={() => handleVote(post._id, "up")}
-                            disabled={votingPost === post._id}
-                            className="btn btn-sm btn-ghost text-green-600 hover:bg-green-50"
-                            title="Upvote this post"
-                          >
-                            {votingPost === post._id ? (
-                              <div className="loading loading-spinner loading-xs"></div>
-                            ) : (
-                              <FaArrowUp />
-                            )}
-                          </button>
-
-                          <div className="flex items-center gap-1 px-3 py-1 bg-base-200 rounded-full">
-                            <FaHeart className="text-red-500 text-xs" />
-                            <span className="font-medium text-sm">
-                              {post.votes || 0}
-                            </span>
-                          </div>
-
-                          <button
-                            onClick={() => handleVote(post._id, "down")}
-                            disabled={votingPost === post._id}
-                            className="btn btn-sm btn-ghost text-red-600 hover:bg-red-50"
-                            title="Downvote this post"
-                          >
-                            {votingPost === post._id ? (
-                              <div className="loading loading-spinner loading-xs"></div>
-                            ) : (
-                              <FaArrowDown />
-                            )}
-                          </button>
+                        {/* Post Content */}
+                        <div className="mb-6">
+                          <p className="text-base-content/80 leading-relaxed">
+                            {post.content.length > 200
+                              ? `${post.content.substring(0, 200)}...`
+                              : post.content}
+                          </p>
                         </div>
 
-                        {/* Additional Info */}
-                        <div className="text-xs text-base-content/50">
-                          {post.voters?.length || 0} vote(s)
+                        {/* Post Actions */}
+                        <div className="flex items-center justify-between pt-4 border-t border-base-300">
+                          {/* Voting */}
+                          <div className="flex items-center gap-3">
+                            <button
+                              onClick={() => handleVote(post._id, "up")}
+                              disabled={votingPost === post._id}
+                              className="btn btn-sm btn-ghost text-green-600 hover:bg-green-50"
+                              title="Upvote this post"
+                            >
+                              {votingPost === post._id ? (
+                                <div className="loading loading-spinner loading-xs"></div>
+                              ) : (
+                                <FaArrowUp />
+                              )}
+                            </button>
+
+                            <div className="flex items-center gap-1 px-3 py-1 bg-base-200 rounded-full">
+                              <FaHeart className="text-red-500 text-xs" />
+                              <span className="font-medium text-sm">
+                                {post.votes || 0}
+                              </span>
+                            </div>
+
+                            <button
+                              onClick={() => handleVote(post._id, "down")}
+                              disabled={votingPost === post._id}
+                              className="btn btn-sm btn-ghost text-red-600 hover:bg-red-50"
+                              title="Downvote this post"
+                            >
+                              {votingPost === post._id ? (
+                                <div className="loading loading-spinner loading-xs"></div>
+                              ) : (
+                                <FaArrowDown />
+                              )}
+                            </button>
+                          </div>
+
+                          {/* Additional Info */}
+                          <div className="text-xs text-base-content/50">
+                            {post.voters?.length || 0} vote(s)
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
 

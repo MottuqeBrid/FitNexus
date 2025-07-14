@@ -106,6 +106,7 @@ const CommunityPosts = () => {
 
   const handleLike = (postId) => {
     const newLikedPosts = new Set(likedPosts);
+    // eslint-disable-next-line no-unused-vars
     const postIndex = posts.findIndex((post) => post.id === postId);
 
     if (newLikedPosts.has(postId)) {

@@ -6,6 +6,7 @@ import Testimonials from "./Testimonials/Testimonials";
 import CommunityPosts from "./CommunityPosts/CommunityPosts";
 import Newsletter from "./Newsletter/Newsletter";
 import Team from "./Team/Team";
+import FeaturedClasses from "./FeaturedClasses/FeaturedClasses";
 
 const Home = () => {
   return (
@@ -13,6 +14,8 @@ const Home = () => {
       <Banner />
       <Featured />
       <About />
+      {/*  */}
+      <FeaturedClasses />
       {/*  */}
       <Testimonials />
       <CommunityPosts />
