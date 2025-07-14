@@ -34,7 +34,6 @@ const ForumPage = () => {
         setPosts(res.data.posts);
         setTotalPages(Math.ceil(res.data.total / 10));
       } catch (err) {
-        console.error("Failed to load posts", err);
         Swal.fire({
           icon: "error",
           title: "Error",
@@ -79,7 +78,6 @@ const ForumPage = () => {
         text: "Post created successfully!",
       });
     } catch (err) {
-      console.error("Failed to create post", err);
       Swal.fire({
         icon: "error",
         title: "Error",
@@ -119,7 +117,6 @@ const ForumPage = () => {
         text: "Post updated successfully!",
       });
     } catch (err) {
-      console.error("Failed to update post", err);
       Swal.fire({
         icon: "error",
         title: "Error",
@@ -152,7 +149,6 @@ const ForumPage = () => {
 
         Swal.fire("Deleted!", "Your post has been deleted.", "success");
       } catch (err) {
-        console.error("Failed to delete post", err);
         Swal.fire({
           icon: "error",
           title: "Error",

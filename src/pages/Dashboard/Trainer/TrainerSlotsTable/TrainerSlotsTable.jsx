@@ -50,7 +50,6 @@ const TrainerSlotsTable = () => {
         text: "Slot deleted successfully",
       });
     } catch (error) {
-      console.error("Error deleting slot:", error);
       Swal.fire({
         icon: "error",
         title: "Error",

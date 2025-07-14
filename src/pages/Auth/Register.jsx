@@ -68,7 +68,6 @@ const Register = () => {
                 }
               })
               .catch((error) => {
-                console.error("Error creating user:", error);
                 // ❌ Error Alert
                 Swal.fire({
                   icon: "error",
@@ -78,7 +77,6 @@ const Register = () => {
               });
           })
           .catch((error) => {
-            console.error(error);
             // ❌ Error Alert
             Swal.fire({
               icon: "error",
@@ -88,7 +86,6 @@ const Register = () => {
           });
       })
       .catch((error) => {
-        console.error("Error creating user:", error);
         // ❌ Error Alert
         Swal.fire({
           icon: "error",

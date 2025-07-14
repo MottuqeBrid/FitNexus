@@ -44,7 +44,6 @@ const Login = () => {
         navigate(location?.state?.from || "/", { replace: true });
       })
       .catch((error) => {
-        console.error("Error logging in:", error);
         // ❌ Error Alert
         Swal.fire({
           icon: "error",

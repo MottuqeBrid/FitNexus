@@ -24,7 +24,6 @@ const AppliedTrainers = () => {
         setAppliedTrainers(res.data);
         setLoading(false);
       } catch (err) {
-        console.error(err);
         setLoading(false);
       }
     };
@@ -50,7 +49,6 @@ const AppliedTrainers = () => {
         Swal.fire("Deleted!", "Application deleted.", "success");
       }
     } catch (err) {
-      console.log(err);
       Swal.fire("Error", "Something went wrong.", "error");
     }
   };
@@ -155,7 +153,6 @@ const AppliedTrainers = () => {
         showConfirmButton: false,
       });
     } catch (err) {
-      console.error(err);
       Swal.fire("Error", "Failed to send message", "error");
     }
   };
@@ -234,7 +231,6 @@ const AppliedTrainers = () => {
         showConfirmButton: false,
       });
     } catch (err) {
-      console.error(err);
       Swal.fire("Error", "Failed to update status", "error");
     }
   };

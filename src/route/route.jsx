@@ -30,6 +30,7 @@ import PrivateForumPage from "./../pages/Dashboard/ForumPage/PrivateForumPage";
 import Profile from "../pages/Dashboard/Profile/Profile";
 import BookedTrainer from "../pages/Dashboard/Member/BookedTrainer/BookedTrainer";
 import Review from "../pages/Dashboard/Trainer/Review/Review";
+import NotFound from "./../pages/Error/NotFound";
 
 const router = createBrowserRouter([
   {
@@ -205,6 +206,10 @@ const router = createBrowserRouter([
   {
     path: "unauthorized",
     Component: Unauthorized,
+  },
+  {
+    path: "*",
+    Component: NotFound,
   },
 ]);
 export default router;

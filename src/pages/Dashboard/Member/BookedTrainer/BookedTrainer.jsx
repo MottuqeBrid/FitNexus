@@ -64,8 +64,8 @@ const BookedTrainer = () => {
       setLoading(true);
       const response = await axiosSecure.get(`/trainers/byUser/${user.email}`);
       setBookingData(response.data);
+    // eslint-disable-next-line no-unused-vars
     } catch (error) {
-      console.error("Error fetching booked trainers:", error);
       setError("Failed to load booked trainers");
     } finally {
       setLoading(false);
@@ -135,7 +135,6 @@ const BookedTrainer = () => {
         userPhoto: user.photoURL,
         createdAt: new Date().toISOString(),
       };
-      console.log("Review Payload:", reviewPayload);
 
       await axiosSecure.post("/reviews/add", reviewPayload);
 
@@ -155,8 +154,8 @@ const BookedTrainer = () => {
         trainerId: "",
         trainerName: "",
       });
+    // eslint-disable-next-line no-unused-vars
     } catch (error) {
-      console.error("Error submitting review:", error);
       Swal.fire("Error", "Failed to submit review", "error");
     }
   };

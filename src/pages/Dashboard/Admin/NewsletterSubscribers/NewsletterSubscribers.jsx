@@ -42,7 +42,6 @@ const NewsletterSubscribers = () => {
           refetch();
         }
       } catch (err) {
-        console.log(err);
         Swal.fire("Error", "Something went wrong.", "error");
       }
     },

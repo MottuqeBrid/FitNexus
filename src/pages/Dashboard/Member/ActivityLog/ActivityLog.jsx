@@ -77,7 +77,6 @@ const ActivityLog = () => {
 
       setActivities(transformedData);
     } catch (error) {
-      console.error("Error fetching activity log:", error);
       setError("Failed to load activity log");
     } finally {
       setLoading(false);

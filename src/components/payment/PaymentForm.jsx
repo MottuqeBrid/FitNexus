@@ -14,7 +14,7 @@ const PaymentForm = () => {
   const location = useLocation();
   const [error, setError] = useState("");
   const [isProcessing, setIsProcessing] = useState(false);
-  console.log(location.state);
+
 
   // Get payment amount and service details from location state
   const amount = location?.state?.price || 0;

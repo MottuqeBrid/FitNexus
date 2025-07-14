@@ -42,10 +42,8 @@ const ManageSlots = () => {
     const fetchClasses = async () => {
       try {
         const res = await axiosSecure.get("/classes");
-        console.log("Classes response:", res.data);
         setClasses(res.data);
       } catch (error) {
-        console.error("Failed to fetch classes:", error);
         // If classes endpoint fails, you might want to use a fallback or show an error
         Swal.fire({
           icon: "warning",
@@ -71,11 +69,6 @@ const ManageSlots = () => {
       price: slot.price || "",
       capacity: slot.capacity || "",
       otherInfo: slot.otherInfo || "",
-    });
-    console.log("Classes available:", classes);
-    console.log("Current slot class info:", {
-      classId: slot.classId,
-      className: slot.className,
     });
     setIsEditModalOpen(true);
   };
@@ -166,7 +159,6 @@ const ManageSlots = () => {
         refetch();
       }
     } catch (error) {
-      console.error("Error updating slot:", error);
       Swal.fire({
         icon: "error",
         title: "Error",
@@ -195,7 +187,6 @@ const ManageSlots = () => {
         throw new Error("Deletion not acknowledged by server.");
       }
     } catch (err) {
-      console.error("Delete error:", err);
       Swal.fire("Error", "Failed to delete slot.", "error");
     }
   };

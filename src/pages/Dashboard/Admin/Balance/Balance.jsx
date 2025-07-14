@@ -54,7 +54,6 @@ const Balance = () => {
           total: totalBalance || 0,
         });
       } catch (err) {
-        console.error("Error fetching payments:", err);
         setError("Failed to load balance data");
       } finally {
         setLoading(false);

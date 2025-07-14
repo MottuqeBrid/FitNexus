@@ -29,7 +29,6 @@ const AddSlotForm = () => {
         );
         setTrainerData(res.data);
       } catch (err) {
-        console.log(err);
         Swal.fire("Error", "Failed to load trainer data", "error");
       }
     };

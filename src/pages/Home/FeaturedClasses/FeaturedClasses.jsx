@@ -29,10 +29,8 @@ const FeaturedClasses = () => {
         setLoading(true);
         // Backend should return top 6 classes sorted by enrolled (totalBooked) in descending order
         const res = await axiosSecure.get("/classes/home/featured-classes");
-        console.log("Featured classes data:", res.data);
         setClasses(res.data.classes || res.data || []);
       } catch (err) {
-        console.error("Error loading featured classes:", err);
         setError("Failed to load featured classes");
       } finally {
         setLoading(false);

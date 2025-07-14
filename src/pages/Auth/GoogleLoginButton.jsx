@@ -34,7 +34,6 @@ const GoogleLoginButton = () => {
         axiosSecure
           .post("/users/register", userData)
           .then((response) => {
-            console.log("response", response.data);
             if (response?.data?.userId) {
               // ✅ Success Alert
               Swal.fire({
@@ -59,11 +58,9 @@ const GoogleLoginButton = () => {
               });
               navigate(location?.state?.from || "/", { replace: true });
             }
-            console.error("Error creating user:", error);
           });
       })
       .catch((error) => {
-        console.error(error);
         // ❌ Error Alert
         Swal.fire({
           icon: "error",

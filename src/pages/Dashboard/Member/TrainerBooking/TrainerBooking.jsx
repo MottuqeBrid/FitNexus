@@ -16,7 +16,6 @@ const TrainerBooking = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const location = useLocation();
-  console.log(location.state);
 
   const {
     register,

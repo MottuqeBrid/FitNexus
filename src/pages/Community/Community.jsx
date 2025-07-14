@@ -55,7 +55,6 @@ const Community = () => {
       setPosts(res.data.posts);
       setTotalPages(res.data.totalPages || Math.ceil(res.data.total / 6));
     } catch (err) {
-      console.error("Failed to load posts", err);
       Swal.fire({
         icon: "error",
         title: "Error",
@@ -101,7 +100,6 @@ const Community = () => {
         });
       }
     } catch (err) {
-      console.error("Failed to vote", err);
       if (err.response?.status === 400) {
         Swal.fire({
           icon: "info",

@@ -67,7 +67,6 @@ const Profile = () => {
       setValue("medicalConditions", data.medicalConditions || "");
       setValue("preferredWorkoutTime", data.preferredWorkoutTime || "");
     } catch (error) {
-      console.error("Error fetching profile:", error);
       // If profile doesn't exist, create default values
       setProfileData({
         displayName: user?.displayName || "",
@@ -104,6 +103,7 @@ const Profile = () => {
       const data = response.data;
       return data.data.url;
     } catch (error) {
+      // eslint-disable-next-line no-unused-vars
       console.error("Error uploading image to imgBB:", error);
       throw error;
     }
@@ -120,7 +120,6 @@ const Profile = () => {
         try {
           photoURL = await uploadImageToImgBB(fileInput.files[0]);
         } catch (error) {
-          console.error("Image upload failed:", error);
           Swal.fire({
             icon: "warning",
             title: "Image Upload Failed",
@@ -158,7 +157,6 @@ const Profile = () => {
         showConfirmButton: false,
       });
     } catch (error) {
-      console.error("Error updating profile:", error);
       Swal.fire({
         icon: "error",
         title: "Error",

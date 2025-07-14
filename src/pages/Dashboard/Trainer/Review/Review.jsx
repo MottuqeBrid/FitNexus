@@ -43,7 +43,6 @@ const Review = () => {
         `/trainers/apply/byEmail/${user.email}`
       );
       const trainerId = trainerResponse.data._id;
-      console.log("Trainer ID:", trainerId);
 
       // Then fetch reviews for this trainer
       const reviewsResponse = await axiosSecure.get(
@@ -56,7 +55,6 @@ const Review = () => {
         calculateStats(reviewsData);
       }
     } catch (error) {
-      console.error("Error fetching reviews:", error);
       setError("Failed to load reviews");
     } finally {
       setLoading(false);

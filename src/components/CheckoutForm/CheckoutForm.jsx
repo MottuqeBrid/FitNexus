@@ -34,7 +34,6 @@ const CheckoutForm = ({ amount }) => {
         alert("Payment Successful!");
       }
     } catch (err) {
-      console.log(err);
       setError("Payment failed.");
     } finally {
       setLoading(false);

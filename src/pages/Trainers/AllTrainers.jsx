@@ -18,7 +18,6 @@ const AllTrainers = () => {
     queryKey: ["allTrainers"],
     queryFn: async () => {
       const res = await axiosSecure.get("/trainers/public");
-      console.log("API Response:", res.data); // Debug log
       return res.data;
     },
   });
@@ -47,8 +46,6 @@ const AllTrainers = () => {
     : Array.isArray(data?.data)
     ? data.data
     : [];
-
-  console.log("Processed trainers:", trainers); // Debug log
 
   return (
     <div className="p-6 max-w-7xl mx-auto">

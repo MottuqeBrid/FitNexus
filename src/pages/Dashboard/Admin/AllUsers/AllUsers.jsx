@@ -42,7 +42,6 @@ const AllUsers = () => {
       await axiosSecure.delete(`/users/${id}`);
       refetch();
     } catch (error) {
-      console.error("Error deleting user:", error);
       Swal.fire("Error", "Failed to delete user.", "error");
     }
   };
