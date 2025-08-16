@@ -120,8 +120,8 @@ Stripe account (for payments)
 1. **Clone the repository**
 
 ```bash
-git clone https://github.com/Programming-Hero-Web-Course4/b11a12-client-side-MottuqeBrid.git
-cd b11a12-client-side-MottuqeBrid
+git clone https://github.com/MottuqeBrid/FitNexus.git
+cd FitNexus
 ```
 
 2. **Install dependencies**
